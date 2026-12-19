@@ -1,0 +1,970 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chetan Patil — Frontend Engineer | React.js • Next.js • TypeScript</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005C55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F766E',
+        'on-primary-container': '#A3FAEF',
+        'secondary': '#466460',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C5E6E1',
+        'on-secondary-container': '#4A6864',
+        'tertiary': '#7F4025',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#9C573A',
+        'on-tertiary-container': '#FFE5DB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFFFFF',
+        'on-background': '#181C1C',
+        'surface': '#F7FAF8',
+        'surface-dim': '#D7DBD9',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F3',
+        'surface-container': '#EBEFED',
+        'surface-container-high': '#E5E9E7',
+        'surface-container-highest': '#E0E3E1',
+        'on-surface': '#181C1C',
+        'surface-variant': '#D9E5E2',
+        'on-surface-variant': '#3E4947',
+        'outline': '#6E7977',
+        'outline-variant': '#BDC9C6',
+        'inverse-surface': '#2D3130',
+        'inverse-on-surface': '#EEF1F0',
+        'inverse-primary': '#80D5CB',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Header Navigation -->
+    <header class="sticky top-0 z-40 bg-background/95 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary font-headline text-title-md">CP</span>
+          <span data-design-text-token="title-md" class="hidden sm:inline font-body text-title-md text-on-surface">Chetan Patil</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#about" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">About</a>
+          <a href="#expertise" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">Expertise</a>
+          <a href="#ai-strategy" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">AI Workflow</a>
+          <a href="#projects" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">Projects</a>
+          <a href="#experience" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">Experience</a>
+          <a href="#achievements" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">Achievements</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-primary -->
+          <a href="#connect" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-3 sm:px-gutter-md py-2 rounded bg-primary text-on-primary border border-transparent font-body text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Let&#39;s Connect</span>
+          </a>
+
+          <!-- COMPONENT: button-secondary -->
+          <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-3 sm:px-gutter-md py-2 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg hover:bg-surface-container-low hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Download Resume</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="bg-background py-section md:py-section-lg border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-container text-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                <span data-design-text-token="label-md">Chetan Patil • Pune, India • 4+ Years Experience</span>
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Building scalable products with React, TypeScript &amp; AI-Native Engineering.</h1>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary text-balance">
+                Frontend Engineer specializing in enterprise SaaS applications, modern frontend architecture, and AI-assisted software development.
+              </p>
+            </div>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+              I build secure, scalable, and maintainable applications by combining strong engineering fundamentals with modern AI-native development workflows.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <!-- COMPONENT: button-primary -->
+              <a href="#projects" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Explore My Work</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#connect" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg hover:bg-surface-container-low hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Let&#39;s Connect</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg hover:bg-surface-container-low hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Download Resume</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Engineering Impact Snapshot -->
+          <div class="lg:col-span-5">
+            <div class="bg-surface border border-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Engineering Impact</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Production Verified</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-md">
+                <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+                  <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary tabular-nums">96%</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Jest unit &amp; integration test coverage</span>
+                </div>
+                <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+                  <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary tabular-nums">80–90%</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Faster manual risk assessment</span>
+                </div>
+                <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+                  <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary tabular-nums">30+</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">WCAG 2.1 AA accessible components</span>
+                </div>
+                <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+                  <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary tabular-nums">25+</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Security vulnerabilities remediated</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm pt-gutter-xs text-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">shield_lock</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">99% system uptime &amp; zero critical CVEs in production</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Me Section -->
+      <section id="about" class="bg-surface py-section border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">About Me</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Product-oriented engineering from architecture to release.
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              I&#39;m a product-oriented Frontend Engineer with 4+ years of experience building enterprise-grade web applications using React.js, Next.js, TypeScript, and modern frontend technologies. My experience spans enterprise SaaS platforms, complex data-driven interfaces, process safety management systems, and business-critical workflows.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              I specialize in owning features end-to-end — from understanding business requirements and designing frontend architecture to API integration, security implementation, automated testing, and production deployments. I&#39;m also adopting AI-native engineering practices using modern AI coding agents and development tools to improve productivity, accelerate implementation, and deliver measurable business value.
+            </p>
+            <blockquote class="bg-secondary-container text-primary rounded-lg p-gutter-md mt-gutter-xs">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+                &#34;Great frontend engineering is not just about writing components — it&#39;s about understanding the product, solving real problems, and delivering reliable software.&#34;
+              </p>
+            </blockquote>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">architecture</span>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Frontend Architecture</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Scalable React &amp; Next.js architectures with reusable component systems.</p>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">encrypted</span>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Application Security</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">AES-256 data protection, Content Security Policy (CSP), and CVE remediation.</p>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">accessibility_new</span>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Web Accessibility</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">WCAG 2.1 AA compliance and inclusive keyboard-first user experiences.</p>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">speed</span>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Performance &amp; Reliability</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Root-cause incident resolution, 99% uptime, and responsive data workflows.</p>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">deployed_code</span>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Testing &amp; CI/CD</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Automated Jest suites (96% coverage), GitHub Actions, and Azure DevOps pipelines.</p>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">groups</span>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Technical Ownership</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Cross-functional collaboration across Product, Design, Backend, QA, and DevOps.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Expertise Section -->
+      <section id="expertise" class="bg-background py-section border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Technical Expertise</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Modern stack built for enterprise scale &amp; AI-native delivery.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Domain 1: Frontend Engineering -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">code</span>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Frontend Engineering</h3>
+              </header>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">React.js</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">Next.js</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">TypeScript</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">JavaScript (ES6+)</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">Redux &amp; Thunk</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">React Query</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">HTML5 &amp; CSS3</span>
+              </div>
+            </article>
+
+            <!-- Domain 2: Backend Engineering -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">database</span>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Backend Engineering</h3>
+              </header>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">Node.js</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">NestJS</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">Express.js</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">REST APIs</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">PostgreSQL</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">MySQL &amp; PL/SQL</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">Firebase</span>
+              </div>
+            </article>
+
+            <!-- Domain 3: AI-Native Development -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">auto_awesome</span>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">AI-Native Development</h3>
+              </header>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-3 py-1 rounded-full bg-secondary-container text-primary font-label text-label-md">AI-Assisted Engineering</span>
+                <span class="px-3 py-1 rounded-full bg-secondary-container text-primary font-label text-label-md">Prompt Engineering</span>
+                <span class="px-3 py-1 rounded-full bg-secondary-container text-primary font-label text-label-md">Context Engineering</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">AI Code Generation</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">AI-Assisted Debugging</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">Automated Reviews</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">AI-Powered Testing</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">LLM Integration</span>
+              </div>
+            </article>
+
+            <!-- Domain 4: AI Development Tools -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">smart_toy</span>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">AI Development Tools</h3>
+              </header>
+              <ul class="flex flex-col gap-gutter-sm text-body-sm text-on-surface-variant">
+                <li><strong class="text-on-surface">Cursor</strong> — AI-powered IDE &amp; agentic workflows</li>
+                <li><strong class="text-on-surface">Claude Code</strong> — Codebase exploration, debugging &amp; refactoring</li>
+                <li><strong class="text-on-surface">Windsurf</strong> — AI-native IDE &amp; agentic development</li>
+                <li><strong class="text-on-surface">ChatGPT</strong> — Technical research &amp; architecture planning</li>
+              </ul>
+            </article>
+
+            <!-- Domain 5: State Management & API Integration -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">sync_alt</span>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">State &amp; API Integration</h3>
+              </header>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">Redux</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">React Query</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">Axios</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">REST APIs</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">Async JavaScript</span>
+              </div>
+            </article>
+
+            <!-- Domain 6: Testing & Quality Engineering -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">fact_check</span>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Testing &amp; Quality</h3>
+              </header>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">Jest</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">Unit Testing</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">Integration Testing</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">SonarQube</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">Black Duck</span>
+              </div>
+            </article>
+
+            <!-- Domain 7: Security & Accessibility -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">verified_user</span>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Security &amp; Accessibility</h3>
+              </header>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-3 py-1 rounded-full bg-secondary-container text-primary font-label text-label-md">AES-256 Encryption</span>
+                <span class="px-3 py-1 rounded-full bg-secondary-container text-primary font-label text-label-md">CSP</span>
+                <span class="px-3 py-1 rounded-full bg-secondary-container text-primary font-label text-label-md">Security Headers</span>
+                <span class="px-3 py-1 rounded-full bg-secondary-container text-primary font-label text-label-md">WCAG 2.1 AA</span>
+              </div>
+            </article>
+
+            <!-- Domain 8: DevOps & Engineering Tools -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">terminal</span>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">DevOps &amp; Tooling</h3>
+              </header>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">GitHub Actions</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">Azure DevOps</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">LaunchDarkly</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">Git &amp; Jira</span>
+              </div>
+            </article>
+
+            <!-- Domain 9: Engineering Fundamentals -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">foundation</span>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Engineering Fundamentals</h3>
+              </header>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">OOP</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">DSA</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">System Design</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">SDLC</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">Agile / Scrum</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI-Native Development Strategy & Lifecycle Section -->
+      <section id="ai-strategy" class="bg-surface py-section border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">AI-Native Development Strategy</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                Engineering Smarter with AI, Not Just Coding Faster.
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+                Rather than treating AI as just a code-generation tool, I incorporate it as an engineering assistant across planning, architecture, implementation, testing, debugging, and documentation.
+              </p>
+            </div>
+            <div class="lg:col-span-5">
+              <blockquote class="bg-secondary-container text-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Engineering Philosophy</span>
+                <p data-design-text-token="title-md" class="font-body text-title-md text-pretty">
+                  &#34;AI accelerates development, but engineering ownership remains with the developer.&#34;
+                </p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-secondary-container text-pretty">
+                  Combining AI-assisted implementation with strong fundamentals, architectural understanding, code reviews, testing, and human validation.
+                </p>
+              </blockquote>
+            </div>
+          </div>
+
+          <!-- 6-Step Workflow Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">01 / PLANNING</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Requirement Analysis &amp; Planning</h3>
+              <ul class="flex flex-col gap-1.5 text-body-sm text-on-surface-variant list-disc pl-4">
+                <li>Convert business requirements into structured technical tasks.</li>
+                <li>Identify edge cases, dependencies, and implementation considerations.</li>
+                <li>Generate development plans and acceptance criteria.</li>
+              </ul>
+            </article>
+
+            <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">02 / CONTEXT</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Architecture &amp; Context Engineering</h3>
+              <ul class="flex flex-col gap-1.5 text-body-sm text-on-surface-variant list-disc pl-4">
+                <li>Provide AI coding agents with project conventions and codebase context.</li>
+                <li>Break complex features into smaller, manageable tasks.</li>
+                <li>Define reusable patterns and maintain module consistency.</li>
+              </ul>
+            </article>
+
+            <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">03 / BUILD</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">AI-Assisted Implementation</h3>
+              <ul class="flex flex-col gap-1.5 text-body-sm text-on-surface-variant list-disc pl-4">
+                <li>Use Cursor and Claude Code for feature delivery and exploration.</li>
+                <li>Generate reusable React components, hooks, services, and API layers.</li>
+                <li>Accelerate boilerplate while preserving established conventions.</li>
+              </ul>
+            </article>
+
+            <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">04 / QUALITY</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Debugging &amp; Code Quality</h3>
+              <ul class="flex flex-col gap-1.5 text-body-sm text-on-surface-variant list-disc pl-4">
+                <li>Investigate errors, unfamiliar code, and subtle edge cases.</li>
+                <li>Review generated code for maintainability, performance, and security.</li>
+                <li>Refactor with AI assistance while preserving application behavior.</li>
+              </ul>
+            </article>
+
+            <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">05 / VERIFY</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Testing &amp; Validation</h3>
+              <ul class="flex flex-col gap-1.5 text-body-sm text-on-surface-variant list-disc pl-4">
+                <li>Generate unit and integration test scenarios.</li>
+                <li>Identify missing test cases and boundary conditions.</li>
+                <li>Validate implementations via automated tests and manual reviews.</li>
+              </ul>
+            </article>
+
+            <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">06 / SHIP</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Delivery &amp; Documentation</h3>
+              <ul class="flex flex-col gap-1.5 text-body-sm text-on-surface-variant list-disc pl-4">
+                <li>Accelerate technical documentation and implementation summaries.</li>
+                <li>Assist with pull request descriptions and review preparation.</li>
+                <li>Maintain velocity across CI/CD and release workflows.</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- AI-Native Development Lifecycle Pipeline -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">AI-Native Development Lifecycle</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">ChatGPT • Cursor • Claude Code • Windsurf • Jest • GitHub Actions • Azure DevOps</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-gutter-sm items-stretch">
+              <div class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">Step 01</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Requirements &amp; Planning</span>
+              </div>
+              <div class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">Step 02</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Architecture &amp; Context</span>
+              </div>
+              <div class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">Step 03</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">AI-Assisted Build</span>
+              </div>
+              <div class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">Step 04</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Debugging &amp; Review</span>
+              </div>
+              <div class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">Step 05</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Testing &amp; Validation</span>
+              </div>
+              <div class="bg-secondary-container border border-primary rounded p-gutter-md flex flex-col justify-between gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">Step 06</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-primary">Deploy &amp; Document</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Projects Section -->
+      <section id="projects" class="bg-background py-section border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Featured Projects</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                Selected enterprise &amp; product engineering.
+              </h2>
+            </div>
+
+            <!-- Interactive Filter Chips -->
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter projects by category">
+              <button type="button" data-filter="all" aria-pressed="true" class="project-filter-btn px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">All (5)</button>
+              <button type="button" data-filter="enterprise" aria-pressed="false" class="project-filter-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-md hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">Enterprise &amp; Safety</button>
+              <button type="button" data-filter="platform" aria-pressed="false" class="project-filter-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-md hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">Platforms &amp; Portals</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch" id="projects-grid">
+
+            <!-- Project 01 -->
+            <article data-category="enterprise" data-component-id="card-featured" data-component-type="card" data-component-variant="action" class="project-card lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">01 / ENTERPRISE SAAS</span>
+                  <span class="px-3 py-1 rounded-full bg-secondary-container text-primary font-label text-label-sm tabular-nums">99% Uptime • 96% Coverage • 0 Critical CVEs</span>
+                </div>
+                <header class="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Enterprise SaaS Platform</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Role: Frontend Developer • 3 Major Release Cycles</p>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-3xl">
+                  Owned frontend architecture, feature delivery, code reviews, and production releases across an enterprise SaaS platform serving cross-functional business workflows.
+                </p>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm text-body-sm text-on-surface-variant list-disc pl-5">
+                  <li>Implemented AES-256 encryption/decryption and configured strict Content Security Policy (CSP) headers.</li>
+                  <li>Integrated third-party payment gateways via REST APIs with 100% uptime since launch.</li>
+                  <li>Upgraded 30+ components to meet WCAG 2.1 AA accessibility compliance.</li>
+                  <li>Remediated 25+ Black Duck &amp; SonarQube vulnerabilities and raised Jest coverage to 96%.</li>
+                </ul>
+              </div>
+              <footer class="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center gap-gutter-sm">
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">React.js</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">TypeScript</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Redux</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">React Query</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Jest</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">REST APIs</span>
+              </footer>
+            </article>
+
+            <!-- Project 02 -->
+            <article data-category="enterprise" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">02 / WOLTERS KLUWER</span>
+                  <span class="px-3 py-1 rounded-full bg-secondary-container text-primary font-label text-label-sm tabular-nums">80–90% Faster Assessment</span>
+                </div>
+                <header class="flex flex-col gap-1">
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Process Hazard Analysis (PHA) Platform</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Client: Wolters Kluwer • Safety Engineering SPA</p>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Developed HAZOP and What-If analysis modules, configurable risk matrix interfaces, consequence severity scoring, and audit trail workflows for industrial safety compliance.
+                </p>
+              </div>
+              <footer class="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center gap-gutter-sm">
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">React.js</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">TypeScript</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Redux</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Azure DevOps</span>
+              </footer>
+            </article>
+
+            <!-- Project 03 -->
+            <article data-category="platform" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">03 / REWARDS &amp; LOYALTY</span>
+                </div>
+                <header class="flex flex-col gap-1">
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">FaydaMX</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Multi-City Merchant &amp; Customer Platform</p>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Built maintainable multi-module interfaces for merchant and customer management, season-based configuration, operational tools, and analytics reporting dashboards.
+                </p>
+              </div>
+              <footer class="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center gap-gutter-sm">
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">React.js</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">TypeScript</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">NestJS</span>
+              </footer>
+            </article>
+
+            <!-- Project 04 -->
+            <article data-category="platform" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">04 / INTERNAL OPERATIONS</span>
+                </div>
+                <header class="flex flex-col gap-1">
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Utec IFA</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Role-Based Administrative Operations Platform</p>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Structured internal business operations through administrative panels, role-based access control (RBAC), real-time data updates, and reusable frontend architecture.
+                </p>
+              </div>
+              <footer class="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center gap-gutter-sm">
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">React.js</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">RBAC</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Real-Time Updates</span>
+              </footer>
+            </article>
+
+            <!-- Project 05 -->
+            <article data-category="platform" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">05 / PARTNER PORTAL</span>
+                </div>
+                <header class="flex flex-col gap-1">
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Utec PSSP Portal</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Partner Self-Service Ecosystem</p>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Engineered accessible, performance-oriented partner onboarding, profile management, and secure service workflows within the Utec ecosystem.
+                </p>
+              </div>
+              <footer class="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center gap-gutter-sm">
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Next.js</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">AWS</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Security</span>
+              </footer>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Professional Journey & Education Section -->
+      <section id="experience" class="bg-background py-section border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Professional Journey</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              4+ years shipping production software.
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Consistent ownership across Agile/Scrum sprints, daily CI/CD deployments, and enterprise client delivery.
+            </p>
+
+            <!-- Education Card -->
+            <div class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm mt-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Education</span>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface text-balance">Vishwakarma Institute of Technology, Pune</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">B.Tech in Computer Engineering</p>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">CGPA: 8.26</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <!-- Role 1 -->
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">iProgrammer Solutions Pvt. Ltd.</h3>
+                  <p data-design-text-token="title-md" class="font-body text-title-md text-primary">Frontend Developer</p>
+                </div>
+                <div class="flex flex-col items-start sm:items-end gap-1">
+                  <span class="px-3 py-1 rounded-full bg-secondary-container text-primary font-label text-label-sm tabular-nums">June 2025 – Current</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Pune</span>
+                </div>
+              </div>
+              <ul class="flex flex-col gap-gutter-sm text-body-md text-on-surface-variant list-disc pl-5 text-pretty">
+                <li>Led end-to-end feature development for a React.js / TypeScript application, owning architecture, implementation, code review, and deployment across 3 major release cycles.</li>
+                <li>Collaborated with 10+ cross-functional stakeholders (Product Owners, UI/UX Designers, Backend Engineers, DevOps) for requirements gathering, REST API integration, and iterative delivery within 2-week Agile/Scrum sprints — achieving a 99.9%+ sprint completion rate.</li>
+                <li>Implemented an AES-256 encryption/decryption layer to protect sensitive data and strengthened application security by configuring Content Security Policy (CSP) and other security headers, helping prevent critical security vulnerabilities since launch.</li>
+                <li>Integrated third-party payment gateway via REST APIs, enabling seamless transactions with 100% uptime maintained since launch.</li>
+                <li>Achieved WCAG 2.1 AA web accessibility compliance across 30+ components, improving usability for users with disabilities.</li>
+                <li>Remediated 25+ Black Duck / SonarQube security vulnerabilities, maintaining a clean production security scorecard and ensuring zero critical CVEs in production.</li>
+                <li>Single-handedly resolved high-priority production incidents for 3 consecutive months via root-cause analysis and systematic monitoring, sustaining 99% system uptime.</li>
+                <li>Built Jest unit and integration test suites raising application test coverage to 96%, reducing regression defects and improving software quality across the SDLC.</li>
+              </ul>
+              <footer class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Tech Stack</span>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">React.js</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">TypeScript</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Redux</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Redux Thunk</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">React Query</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">JavaScript (ES6+)</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Jest</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Axios</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">REST APIs</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">LaunchDarkly</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">GitHub Actions (CI/CD)</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Web Accessibility (WCAG 2.1 AA)</span>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Role 2 -->
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Web Crypt Technology Pvt. Ltd.</h3>
+                  <p data-design-text-token="title-md" class="font-body text-title-md text-primary">Frontend Developer (Client: Wolters Kluwer)</p>
+                </div>
+                <div class="flex flex-col items-start sm:items-end gap-1">
+                  <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm tabular-nums">June 2022 – June 2025</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Pune</span>
+                </div>
+              </div>
+              <ul class="flex flex-col gap-gutter-sm text-body-md text-on-surface-variant list-disc pl-5 text-pretty">
+                <li>Developed HAZOP and What-If analysis modules for a Process Hazard Analysis (PHA) study management SPA, enabling safety engineers to document, track, and report hazards in compliance with industry regulations.</li>
+                <li>Engineered a configurable risk matrix and consequence severity scoring UI using React.js and TypeScript, reducing manual assessment time by 80–90% and improving data accuracy.</li>
+                <li>Built action item tracking and audit trail features ensuring end-to-end traceability and regulatory compliance across all process safety documentation.</li>
+                <li>Sole owner of daily CI/CD deployments across dev, staging, and production environments in Azure DevOps — resolving failed pipeline builds immediately and maintaining zero deployment delays.</li>
+              </ul>
+              <footer class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Tech Stack</span>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">React.js</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">TypeScript</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Redux</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">JavaScript (ES6+)</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">REST APIs</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Azure DevOps (CI/CD)</span>
+                </div>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Achievements Section -->
+      <section id="achievements" class="bg-surface py-section border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Recognition &amp; Milestones</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Achievements beyond the sprint.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">emoji_events</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">VOIS Innovation Hackathon Winner</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                1st Place among 500 competing teams, organized by Vodafone Idea Foundation.
+              </p>
+            </article>
+
+            <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">code_blocks</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tabular-nums">250+ DSA Problems</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Solved 250+ Data Structures and Algorithms problems on LeetCode and competitive platforms.
+              </p>
+            </article>
+
+            <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">menu_book</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Published Research</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                &#34;Car Parking Slot Detection Framework Based on Real-Time Images Using Deep Learning Approach.&#34;
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Let's Connect Section -->
+      <section id="connect" class="bg-background py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+          <div class="bg-surface border border-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Let&#39;s Connect</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                Have an interesting product or engineering challenge?
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+                I&#39;m always interested in connecting with engineers, product teams, founders, and organizations building meaningful technology products — whether it&#39;s frontend architecture, enterprise SaaS, or scalable web applications.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <a href="mailto:chetan774patil@gmail.com" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+                  <span data-design-text-token="label-lg">Email Chetan</span>
+                </a>
+                <button type="button" id="copy-email-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg hover:border-primary hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+                  <span id="copy-email-label" data-design-text-token="label-lg">Copy Email</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Email</span>
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">chetan774patil@gmail.com</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Phone</span>
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface tabular-nums">+91 7743808609</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Location</span>
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Pune, Maharashtra, India</span>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex flex-wrap items-center gap-gutter-sm">
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">LinkedIn</a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">GitHub</a>
+                <a href="https://leetcode.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">LeetCode</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant py-gutter-lg">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          © 2026 Chetan Patil. Built with React.js | Next.js.
+        </p>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+          Frontend Engineer • Pune, India
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Interactive project category filter
+    const filterButtons = document.querySelectorAll('.project-filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter');
+
+        filterButtons.forEach((b) => {
+          const isActive = b === btn;
+          b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          if (isActive) {
+            b.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant');
+            b.classList.add('bg-primary', 'text-on-primary');
+          } else {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant');
+          }
+        });
+
+        projectCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          if (selected === 'all' || category === selected) {
+            card.removeAttribute('hidden');
+          } else {
+            card.setAttribute('hidden', '');
+          }
+        });
+      });
+    });
+
+    // Copy email interaction
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyLabel = document.getElementById('copy-email-label');
+    if (copyBtn && copyLabel) {
+      copyBtn.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('chetan774patil@gmail.com').catch(() => {});
+        }
+        copyLabel.textContent = 'Copied!';
+        setTimeout(() => {
+          copyLabel.textContent = 'Copy Email';
+        }, 2000);
+      });
+    }
+  </script>
+
+
+</body></html>
